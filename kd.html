@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لعبة التحدي 30 مرحلة</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<style>
+body{
+font-weight: bold;
+}
+input{
+border-radius: 40px;
+}
+</style>
+<div id="game">
+  <h2>مرحلة <span id="level">1</span></h2>
+  <input type="text" id="userInput" placeholder="اكتب الباسورد هنا">
+  <button onclick="checkPassword()">تحقق</button>
+  <div id="hint"></div>
+  <div id="message"></div>
+
+</div>
+
+<script>
+const passwords = [
+  "apple", "banana", "cat", "dog", "elephant",
+  "fish", "grape", "house", "ice", "jungle",
+  "kite", "lion", "moon", "night", "orange",
+  "pizza", "queen", "rain", "sun", "tree",
+  "umbrella", "violet", "wolf", "xylophone", "yellow",
+  "zebra", "1234", "5678", "abcd", "finalpass"
+];
+
+const hints = [
+  "فاكهة حمراء", "فاكهة صفراء", "حيوان أليف صغير", "حيوان أليف كبير", "حيوان ضخم في الغابة",
+  "موجود في البحر", "فاكهة بنفسجية", "مكان نعيش فيه", "ماء متجمد", "غابة كبيرة",
+  "يطير في السماء", "ملك الغابة", "ليلة مضيئة", "معتمة", "فاكهة برتقالية",
+  "وجبة سريعة", "ملكة", "مطر", "كوكبنا", "شجرة خضراء",
+  "يحميك من المطر", "لون بنفسجي", "حيوان بري", "آلة موسيقية طويلة", "لون الشمس",
+  "حمار مخطط", "أرقام بسيطة", "أرقام أكبر", "حروف متتالية", "كلمة سر النهاية"
+];
+
+let level = 0;
+
+function checkPassword() {
+  const input = document.getElementById("userInput").value.trim().toLowerCase();
+  const message = document.getElementById("message");
+  const hint = document.getElementById("hint");
+
+  if(input === passwords[level]) {
+    level++;
+    if(level >= passwords.length) {
+      message.style.color = "green";
+      message.innerHTML = "برافوووووووووووووووووو 🎉 أنت كسبت!";
+      hint.innerHTML = "";
+    } else {
+      document.getElementById("level").innerText = level + 1;
+      message.innerHTML = "";
+      hint.innerHTML = "تلميح: " + hints[level];
+      document.getElementById("userInput").value = "";
+      document.getElementById("userInput").focus();
+    }
+  } else {
+    message.style.color = "red";
+    message.innerHTML = "لازم تكتب الباسورد الصحيح!";
+  }
+}
+
+// اظهار التلميح للمرحلة الأولى
+document.getElementById("hint").innerHTML = "تلميح: " + hints[level];
+</script>
+
+</body>
+</html>

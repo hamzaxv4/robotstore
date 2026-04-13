@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css" />
+    k
+  </head>
+  <body>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Welcome to <span>MechaZone</span></h1>
+        <p>Discover the future of smart robots 🚀</p>
+        <a href="index.html" class="btn">Shop Now</a>
+      </div>
+
+      <div class="hero-image">
+        <img src="robot.png" alt="Robot" />
+      </div>
+    </section>
+    <style>
+      .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 50px;
+        background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        color: white;
+        min-height: 100vh;
+      }
+
+      .hero-content {
+        max-width: 500px;
+      }
+
+      .hero h1 {
+        font-size: 45px;
+      }
+
+      .hero span {
+        color: #00f7ff;
+      }
+
+      .hero p {
+        margin: 15px 0;
+        font-size: 18px;
+        opacity: 0.8;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 25px;
+        background: #00f7ff;
+        color: black;
+        border-radius: 25px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: 0.3s;
+      }
+
+      .btn:hover {
+        background: #00c3cc;
+        transform: scale(1.1);
+      }
+
+      .hero-image img {
+        width: 350px;
+        animation: float 3s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+    </style>
+  </body>
+</html>

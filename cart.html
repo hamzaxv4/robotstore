@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart - MechaZone</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #f7f7f8;
+  --card: #ffffff;
+  --text: #222;
+  --muted: #888;
+  --border: #eaeaea;
+  --accent: #2b2b2b;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+.cart-wrapper {
+  display: flex;
+  max-width: 1100px;
+  margin: auto;
+  gap: 30px;
+}
+
+/* LEFT */
+.cart-items-section {
+  flex: 2;
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+}
+
+h2 {
+  margin-bottom: 20px;
+  font-weight: 500;
+  font-size: 18px;
+}
+
+/* TABLE */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  text-align: left;
+  font-size: 12px;
+  color: var(--muted);
+  padding-bottom: 10px;
+}
+
+td {
+  padding: 15px 0;
+  border-top: 1px solid var(--border);
+}
+
+/* PRODUCT */
+.product-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-info img {
+  width: 55px;
+  height: 70px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.remove-x {
+  cursor: pointer;
+  color: #bbb;
+  font-size: 18px;
+}
+
+.remove-x:hover {
+  color: #ff4d4d;
+}
+
+
+.qty-input {
+  width: 45px;
+  height: 30px;
+  text-align: center;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+/* RIGHT */
+.cart-totals-section {
+  flex: 1;
+  background: var(--card);
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  height: fit-content;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.checkout-btn {
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  margin-top: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+  font-size: 14px;
+  background-color: black;
+}
+
+.checkout-btn:hover {
+  opacity: 0.85;
+}
+
+.empty {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+}
+header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background: black;
+  color: white;
+  width: 100%;
+
+}
+
+.logo{
+  font-size: 20px;
+  font-weight: 600;
+ 
+}
+
+.nav{
+  display: flex;
+  gap: 15px;
+}
+
+.nav a{
+  color: white;
+  position: relative;
+  text-decoration: none;
+}
+
+nav a::before{
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 3px;
+  background-color: #5689f5;
+  border-radius: 25px;
+  bottom: -5px;
+  transition: 0.3s;
+}
+nav a:hover:before{
+  width: 100%;
+}
+header nav:hover{
+color: blue;
+}
+.menu-toggle{
+  font-size: 28px;
+  cursor: pointer;
+  display: none;
+}
+
+
+@media (max-width: 768px){
+
+  .menu-toggle{
+    display: block;
+  }
+
+  .nav{
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background:black ;
+    padding: 19px;
+    margin-right: 3.9rem;
+    border-radius: 10px;
+    transition: 0.6s;
+  }
+
+  .nav.active{
+    display: flex;
+  }
+  a{
+
+ font-weight: 500 !important;
+  }
+  a:hover{
+color: rgba(255, 255, 255, 0.935);
+  }
+}
+.cart {
+
+  border-radius: 2px;
+  border-bottom: 3px solid #5689f5;
+}
+</style>
+</head>
+
+<body>
+    <header>
+  <div class="logo">MechaZone</div>
+
+  <div class="menu-toggle">
+
+☰</div>
+
+  <nav class="nav">
+    <a href="index.html">Home</a>
+    <a href="p.html">Products</a>
+    <a class="cart" href="cart.html">Cart</a>
+    <a href="login.html">Login</a>
+   
+  </nav>
+</header>
+
+<div class="cart-wrapper">
+
+  <!-- CART -->
+  <div class="cart-items-section">
+    <h2>Your Cart</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price</th>
+          <th>Qty</th>
+          <th>Total</th>
+        </tr>
+      </thead>
+
+      <tbody id="cart-table-body"></tbody>
+    </table>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="cart-totals-section">
+    <h2>Summary</h2>
+
+    <div class="total-row">
+      <span>Subtotal</span>
+      <span id="subtotal">$0</span>
+    </div>
+
+    <div class="total-row">
+      <span>Total</span>
+      <span id="total">$0</span>
+    </div>
+
+    <div id="checkout-box" style="display:none;">
+      <button class="checkout-btn">Checkout</button>
+    </div>
+  </div>
+
+</div>
+<div id="thankMessage">Thank you for purchasing from Mecha Zone</div>
+
+  <div id="checkout-box" style="display:none;">
+  <button class="checkout-btn">Checkout</button>
+</div>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function save(){
+  localStorage.setItem("cart", JSON.stringify(cart));
+}
+
+function render(){
+  let body = document.getElementById("cart-table-body");
+  let checkoutBox = document.getElementById("checkout-box");
+
+  body.innerHTML = "";
+
+  if(cart.length === 0){
+    body.innerHTML = `<tr><td colspan="4" class="empty">Cart is empty</td></tr>`;
+    document.getElementById("subtotal").textContent = "$0";
+    document.getElementById("total").textContent = "$0";
+    checkoutBox.style.display = "none";
+    return;
+  }
+
+  let subtotal = 0;
+
+  cart.forEach((item, index)=>{
+    let total = item.price * item.quantity;
+    subtotal += total;
+
+    body.innerHTML += `
+      <tr>
+        <td>
+          <div class="product-info">
+            <span class="remove-x" onclick="removeItem(${index})">×</span>
+            <img src="${item.img}" class="product-img">
+            <span>${item.name}</span>
+          </div>
+        </td>
+
+        <td>$${item.price}</td>
+
+        <td>
+          <input class="qty-input" type="number" min="1"
+          value="${item.quantity}"
+          onchange="updateQty(${index}, this.value)">
+        </td>
+
+        <td>$${total}</td>
+      </tr>
+    `;
+  });
+
+  document.getElementById("subtotal").textContent = "$" + subtotal;
+  document.getElementById("total").textContent = "$" + subtotal;
+
+  checkoutBox.style.display = "block";
+}
+
+function updateQty(i, val){
+  val = parseInt(val);
+
+  if(isNaN(val) || val < 1){
+    cart.splice(i, 1);
+  } else {
+    cart[i].quantity = val;
+  }
+
+  save();
+  render();
+}
+
+function removeItem(i){
+  cart.splice(i, 1);
+  save();
+  render();
+}
+
+/* 🍔 menu */
+document.querySelector(".menu-toggle").onclick = function () {
+  document.querySelector(".nav").classList.toggle("active");
+};
+
+render();
+
+/* ✅ رسالة الشراء */
+const msg = document.getElementById("thankMessage");
+
+msg.style.position = "fixed";
+msg.style.top = "50%";
+msg.style.left = "50%";
+msg.style.transform = "translate(-50%, -50%)";
+msg.style.background = "#111";
+msg.style.color = "#fff";
+msg.style.padding = "20px 40px";
+msg.style.borderRadius = "10px";
+msg.style.fontSize = "20px";
+msg.style.opacity = "0";
+msg.style.transition = "opacity 3s ease";
+msg.style.pointerEvents = "none";
+
+/* 🔥 التعامل مع كل الأزرار */
+document.querySelectorAll(".checkout-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+
+    /* ✨ انيميشن اختفاء الصور */
+    document.querySelectorAll(".product-img").forEach(img => {
+      img.style.transition = "0.5s";
+      img.style.opacity = "0";
+      img.style.transform = "scale(0.5)";
+    });
+
+    /* ✨ اخفاء الأزرار */
+    document.querySelectorAll(".checkout-btn").forEach(b => {
+      b.style.opacity = "0";
+    });
+
+    /* 🧹 مسح الكارت */
+    setTimeout(() => {
+      cart = [];
+      save();
+      render();
+    }, 500);
+
+    /* 💬 اظهار الرسالة */
+    msg.style.opacity = "1";
+
+    setTimeout(() => {
+      msg.style.opacity = "0";
+    }, 3000);
+
+  });
+});
+
+</script>
+
+</body>
+</html>

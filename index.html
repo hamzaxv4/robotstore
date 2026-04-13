@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <link rel="shortcut icon" href="robot.png" type="image/x-icon" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="shortcut icon" href="robot.png" type="image/x-icon">
+    <title>MechaZone</title>
+    <link rel="stylesheet" href="hamza.css" />
+    <link rel="stylesheet" href="style.css" />
+    <audio id="click-sound" src="https://cdn.pixabay.com/download/audio/2022/03/10/audio_6c4c8d8f.mp3"></audio>
+  </head>
+
+  <body>
+    <header class="top-header">
+
+
+<style>
+
+
+
+.menu-btn{
+  width:45px;
+  height:35px;
+  position:relative;
+  cursor:pointer;
+  margin:20px;
+  transition:0.3s;
+  z-index: 2;
+}
+
+
+.menu-btn:hover{
+  transform:scale(1.1);
+  filter:drop-shadow(0 0 10px #4da3ff);
+}
+
+.menu-btn span{
+  position:absolute;
+  width:100%;
+  height:4px;
+  background:linear-gradient(90deg,#4da3ff,#9b5cff);
+  border-radius:10px;
+  transition:0.35s ease;
+}
+
+/* خطوط البرجر */
+.menu-btn span:nth-child(1){ top:0; }
+.menu-btn span:nth-child(2){ top:15px; }
+.menu-btn span:nth-child(3){ top:30px; }
+
+/* التحول لـ X */
+.menu-btn.active span:nth-child(1){
+  transform:rotate(45deg);
+  top:15px;
+}
+
+.menu-btn.active span:nth-child(2){
+  opacity:0;
+  transform:translateX(-20px);
+}
+
+.menu-btn.active span:nth-child(3){
+  transform:rotate(-45deg);
+  top:15px;
+}
+
+
+nav{
+  position:fixed;
+  top:0;
+  left:-220px;
+  width:200px;
+  height:100vh;
+  background:#111a33;
+  padding-top:80px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  transition:0.4s ease;
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
+  z-index: 1;
+}
+
+
+nav.show{
+  left:0;
+}
+
+
+nav a{
+  color:white;
+  text-decoration:none;
+  padding:10px 15px;
+  border-radius:8px;
+  transition:0.3s;
+}
+
+
+nav a:hover{
+  background:#4da3ff;
+  /* transform:translateX(10px); */
+  box-shadow:0 0 10px #4da3ff;
+}
+.home{
+  background:#4da3ff;
+  /* transform:translateX(10px); */
+  box-shadow:0 0 10px #4da3ff;
+}
+.home:hover{
+  /* background:#4da3ff; */
+  /* transform:translateX(10px); */
+  box-shadow:0 0 10px #4da3ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-btn" onclick="toggleMenu()">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<nav id="menu">
+  <a class="home" href="index.html">Home</a>
+  <a href="p.html">Products</a>
+  <a href="login.html">login</a>
+  <a href="about.html">About</a>
+ <a href="cart.html">Cart (<span id="cart-count">0</span>)</a>
+</nav>
+
+<script>
+function toggleMenu(){
+  document.querySelector(".menu-btn").classList.toggle("active");
+  document.getElementById("menu").classList.toggle("show");
+  let sound = document.getElementById("click-sound");
+sound.currentTime = 0;
+sound.play();
+}
+</script>
+
+</body>
+</html>
+
+
+
+  
+      </div>
+
+      <section class="hero">
+        <div class="hero-container">
+          <div class="hero-text">
+            <h1>Discover the Future of Robotics 🤖</h1>
+            <p>Smart robots. Powerful tech. Built for your world.</p>
+
+            <div class="hero-buttons">
+              <a href="p.html" class="btn primary back-btn">Shop Now</a>
+              <a href="#" class="btn secondary">Explore</a>
+            </div>
+          </div>
+
+          <div class="hero-image">
+            <img src="robot.png" alt="Robot" />
+          </div>
+        </div>
+      </section>
+    </header>
+
+    <main class="product-grid">
+
+      <div class="product-card">
+        <img class="emowhite" src="robot12.jpeg" />
+        <h3 class="product-name">emo white</h3>
+        <p class="product-star">★4.7 <span>(489)</span></p>
+
+        <div class="product-footer">
+          <p class="product-price">$198.99</p>
+          <button class="cart-btn">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="product-card">
+        <img class="emo" src="robot10.webp" />
+        <h3 class="product-name">emo black</h3>
+        <p class="product-star">★4.9 <span>(398)</span></p>
+
+        <div class="product-footer">
+          <p class="product-price">$170.99</p>
+          <button class="cart-btn">Add To Cart</button>
+        </div>
+      </div>
+
+    </main>
+
+    <script>
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+      function addToCart(name, price, img) {
+        let existing = cart.find(item => item.name === name);
+
+        if (existing) {
+          existing.quantity++;
+        } else {
+          cart.push({ name, price, img, quantity: 1 });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+      }
+
+document.addEventListener("DOMContentLoaded", function () {
+
+  let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+  function addToCart(name, price, img) {
+    let existing = cart.find(item => item.name === name);
+
+    if (existing) {
+      existing.quantity++;
+    } else {
+      cart.push({ name, price, img, quantity: 1 });
+    }
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+    updateCartCount();
+  }
+
+  function updateCartCount() {
+    let total = cart.reduce((sum, item) => sum + item.quantity, 0);
+    let count = document.getElementById("cart-count");
+    if(count) count.textContent = total;
+  }
+
+  document.querySelectorAll(".cart-btn").forEach((btn) => {
+    btn.addEventListener("click", function () {
+
+      let card = this.closest(".product-card");
+
+      let name = card.querySelector(".product-name").textContent;
+      let price = card.querySelector(".product-price").textContent.replace("$", "");
+      let img = card.querySelector("img").src;
+
+      addToCart(name, Number(price), img);
+
+      let oldText = this.innerHTML;
+
+      this.innerHTML = "✔️ Added";
+      this.classList.add("added");
+      this.disabled = true;
+
+      setTimeout(() => {
+        this.innerHTML = oldText;
+        this.classList.remove("added");
+        this.disabled = false;
+      }, 1200);
+
+    });
+  });
+
+  updateCartCount();
+
+});
+
+      function updateCartCount() {
+        let total = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById("cart-count").textContent = total;
+      }
+
+      
+
+      updateCartCount();
+      function toggleMenu(){
+  document.querySelector(".menu-btn").classList.toggle("active");
+  document.getElementById("menu").classList.toggle("show");
+}
+let sound = document.getElementById("click-sound");
+sound.currentTime = 0;
+sound.play();
+    </script>
+
+  </body>
+</html>

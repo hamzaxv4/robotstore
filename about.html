@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Hamburger Menu</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial;
+  background:#0b1220;
+  color:white;
+}
+
+/* زر البرجر */
+.menu-btn{
+  width:45px;
+  height:35px;
+  position:relative;
+  cursor:pointer;
+  margin:20px;
+  transition:0.3s;
+  z-index: 2;
+}
+
+/* هوفر جامد */
+.menu-btn:hover{
+  transform:scale(1.1);
+  filter:drop-shadow(0 0 10px #4da3ff);
+}
+
+.menu-btn span{
+  position:absolute;
+  width:100%;
+  height:4px;
+  background:linear-gradient(90deg,#4da3ff,#9b5cff);
+  border-radius:10px;
+  transition:0.35s ease;
+}
+
+/* خطوط البرجر */
+.menu-btn span:nth-child(1){ top:0; }
+.menu-btn span:nth-child(2){ top:15px; }
+.menu-btn span:nth-child(3){ top:30px; }
+
+/* التحول لـ X */
+.menu-btn.active span:nth-child(1){
+  transform:rotate(45deg);
+  top:15px;
+}
+
+.menu-btn.active span:nth-child(2){
+  opacity:0;
+  transform:translateX(-20px);
+}
+
+.menu-btn.active span:nth-child(3){
+  transform:rotate(-45deg);
+  top:15px;
+}
+
+/* القائمة */
+nav{
+  position:fixed;
+  top:0;
+  left:-220px;
+  width:200px;
+  height:100vh;
+  background:#111a33;
+  padding-top:80px;
+  display:flex;
+  flex-direction:column;
+  gap:15px;
+  transition:0.4s ease;
+  box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+/* لما تفتح */
+nav.show{
+  left:0;
+}
+
+/* الروابط */
+nav a{
+  color:white;
+  text-decoration:none;
+  padding:10px 15px;
+  border-radius:8px;
+  transition:0.3s;
+  font-weight: 600;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* هوفر الروابط */
+nav a:hover{
+  background:#4da3ff;
+  /* transform:translateX(10px); */
+  box-shadow:0 0 10px #4da3ff;
+}
+.about{
+  background:#4da3ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="menu-btn" onclick="toggleMenu()">
+  <span></span>
+  <span></span>
+  <span></span>
+</div>
+
+<nav id="menu">
+  <a href="index.html">Home</a>
+  <a href="p.html">Products</a>
+  <a href="login.html">login</a>
+  <a class="about" href="about.html">About</a>
+  <a href="cart.html">cart</a>
+</nav>
+
+<script>
+function toggleMenu(){
+  document.querySelector(".menu-btn").classList.toggle("active");
+  document.getElementById("menu").classList.toggle("show");
+}
+</script>
+
+</body>
+</html>
